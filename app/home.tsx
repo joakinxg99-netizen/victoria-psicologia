@@ -1,9 +1,7 @@
-"use client";
-
 import Image from "next/image";
-import { useState } from "react";
-
-type Lang = "pt" | "es";
+import { InstagramIcon, LanguageToggle, WhatsAppIcon } from "./navigation";
+import { contactEmail, email, instagramUrl, pathFor, whatsappUrl, type Lang } from "./site";
+import { StructuredData } from "./seo";
 
 const copy = {
   pt: {
@@ -446,90 +444,10 @@ const copy = {
     altStanding: "Dra. Victoria A. Gómez en retrato editorial",
     altChair: "Dra. Victoria A. Gómez sentada en sillón verde",
   },
-} satisfies Record<Lang, Record<string, unknown>>;
+} as const;
 
-const whatsappUrl = "https://wa.me/556192868268";
-const instagramUrl = "https://www.instagram.com/victoriagomezpsicologa/";
-const email = "victoria.ayelen.gomez@gmail.com";
-const emailUrl = "mailto:victoria.ayelen.gomez@gmail.com?subject=Contato pelo site";
-
-function WhatsAppIcon({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 32 32"
-      aria-hidden="true"
-      className={className}
-      fill="currentColor"
-    >
-      <path d="M16.01 3.2A12.72 12.72 0 0 0 5.08 22.43L3.6 28.8l6.53-1.55A12.7 12.7 0 1 0 16.01 3.2Zm0 2.33a10.37 10.37 0 0 1 8.84 15.8 10.34 10.34 0 0 1-13.9 3.77l-.43-.25-3.87.92.88-3.78-.28-.45A10.38 10.38 0 0 1 16 5.53Zm-4.07 4.9c-.22 0-.58.08-.88.42-.3.35-1.15 1.13-1.15 2.75s1.18 3.18 1.34 3.4c.17.22 2.28 3.65 5.62 4.97 2.78 1.1 3.35.88 3.95.82.6-.05 1.95-.8 2.22-1.57.28-.77.28-1.42.2-1.57-.08-.14-.3-.23-.63-.4-.33-.16-1.95-.96-2.25-1.07-.3-.11-.52-.16-.74.17-.22.33-.85 1.07-1.05 1.29-.2.22-.38.25-.71.08-.33-.16-1.4-.51-2.66-1.64-.98-.88-1.65-1.96-1.84-2.29-.2-.33-.02-.51.15-.67.15-.15.33-.38.5-.58.16-.2.22-.33.33-.55.11-.22.05-.41-.03-.58-.08-.16-.72-1.79-1.02-2.43-.25-.55-.52-.56-.76-.57h-.59Z" />
-    </svg>
-  );
-}
-
-function InstagramIcon({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      className={className}
-      fill="none"
-      stroke="currentColor"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth="1.8"
-    >
-      <rect x="3" y="3" width="18" height="18" rx="5" />
-      <circle cx="12" cy="12" r="3.7" />
-      <path d="M17.4 6.6h.01" />
-    </svg>
-  );
-}
-
-function LanguageToggle({
-  className = "",
-  lang,
-  setLang,
-}: {
-  className?: string;
-  lang: Lang;
-  setLang: (lang: Lang) => void;
-}) {
-  return (
-    <div
-      aria-label="Selecionar idioma"
-      className={`inline-flex items-center rounded-full border border-[#e1d3c1] bg-white/46 p-1 text-[0.68rem] font-semibold tracking-[0.18em] text-[#7a6654] shadow-[0_10px_26px_rgba(86,62,40,0.045)] backdrop-blur-xl ${className}`}
-    >
-      <button
-        type="button"
-        onClick={() => setLang("pt")}
-        aria-pressed={lang === "pt"}
-        className={`rounded-full px-3 py-2 transition-colors duration-300 ${
-          lang === "pt"
-            ? "bg-[#3f332b] text-white shadow-[0_8px_18px_rgba(63,51,43,0.12)]"
-            : "hover:bg-white/72 hover:text-[#3f332b]"
-        }`}
-      >
-        PT
-      </button>
-      <span className="px-1 text-[#c4ad95]">|</span>
-      <button
-        type="button"
-        onClick={() => setLang("es")}
-        aria-pressed={lang === "es"}
-        className={`rounded-full px-3 py-2 transition-colors duration-300 ${
-          lang === "es"
-            ? "bg-[#3f332b] text-white shadow-[0_8px_18px_rgba(63,51,43,0.12)]"
-            : "hover:bg-white/72 hover:text-[#3f332b]"
-        }`}
-      >
-        ES
-      </button>
-    </div>
-  );
-}
-
-export default function Home() {
-  const [lang, setLang] = useState<Lang>("pt");
+export default function Home({ lang }: { lang: Lang }) {
+  const path = "/";
   const t = copy[lang];
 
   return (
@@ -552,18 +470,19 @@ export default function Home() {
         }
       `}</style>
 
+      <StructuredData lang={lang} path={path} education={t.educationItems} faqs={t.faqs} />
       <nav className="fixed left-0 right-0 top-0 z-50 border-b border-white/55 bg-[#fbf8f3]/76 shadow-[0_10px_34px_rgba(70,48,28,0.045)] backdrop-blur-2xl">
-        <div className="mx-auto flex h-[4.75rem] w-full max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
+        <div className="mx-auto flex h-[4.75rem] w-full max-w-7xl items-center justify-between px-5 max-[370px]:px-2 sm:px-8 lg:px-10">
           <a href="#hero" className="group flex flex-col">
-            <span className="font-serif text-xl tracking-[0.08em] text-[#3c3129] transition-colors group-hover:text-[#8b6b4b]">
+            <span className="font-serif text-xl max-[370px]:text-base tracking-[0.08em] text-[#3c3129] transition-colors group-hover:text-[#8b6b4b]">
               VICTORIA
             </span>
-            <span className="text-[0.62rem] uppercase tracking-[0.32em] text-[#9a846c]">
+            <span className="text-[0.62rem] uppercase tracking-[0.32em] max-[370px]:tracking-widest text-[#7a6654]">
               {t.brandSubtitle}
             </span>
           </a>
 
-          <div className="hidden items-center gap-7 rounded-full border border-white/70 bg-white/45 px-7 py-3 shadow-[0_14px_46px_rgba(96,70,45,0.06)] backdrop-blur-xl lg:flex">
+          <div className="hidden items-center gap-3 xl:gap-7 rounded-full border border-white/70 bg-white/45 px-7 py-3 shadow-[0_14px_46px_rgba(96,70,45,0.06)] backdrop-blur-xl lg:flex">
             {t.navItems.map((item) => (
               <a
                 key={item.href}
@@ -576,7 +495,7 @@ export default function Home() {
           </div>
 
           <div className="hidden items-center gap-2 sm:flex">
-            <LanguageToggle lang={lang} setLang={setLang} />
+            <LanguageToggle lang={lang} path={path} />
             <a
               href={instagramUrl}
               target="_blank"
@@ -597,8 +516,8 @@ export default function Home() {
             </a>
           </div>
 
-          <div className="ml-auto mr-3 flex items-center gap-2 sm:hidden">
-            <LanguageToggle className="scale-90" lang={lang} setLang={setLang} />
+          <div className="ml-auto mr-3 flex items-center gap-2 max-[370px]:mr-1 max-[370px]:gap-0 sm:hidden">
+            <LanguageToggle className="scale-90" lang={lang} path={path} />
             <a
               href={instagramUrl}
               target="_blank"
@@ -712,12 +631,12 @@ export default function Home() {
             <div className="relative overflow-hidden rounded-[2.25rem] border border-white/78 bg-white/46 p-3 shadow-[0_28px_86px_rgba(85,62,40,0.16)] backdrop-blur-2xl">
               <div className="overflow-hidden rounded-[1.78rem] bg-[#efe4d5]">
                 <Image
-                  src="/victoria-hero.jpg"
+                  src="/victoria-hero.webp"
                   alt={t.altHero}
-                  width={920}
-                  height={1120}
-                  priority
-                  sizes="(min-width: 1024px) 45vw, 92vw"
+                  width={1600}
+                  height={2400}
+                  preload
+                  sizes="(min-width: 1024px) min(45vw, 600px), min(92vw, 600px)"
                   className="aspect-[4/5] w-full scale-[1.08] object-cover object-[center_26%] saturate-[0.96]"
                 />
               </div>
@@ -740,8 +659,8 @@ export default function Home() {
               <Image
                 src="/victoria-standing.jpeg"
                 alt={t.altStanding}
-                width={852}
-                height={1280}
+                width={1066}
+                height={1600}
                 sizes="(min-width: 1024px) 40vw, 92vw"
                 className="aspect-[4/5] w-full rounded-[1.55rem] object-cover object-[center_18%] saturate-[0.96]"
               />
@@ -749,7 +668,7 @@ export default function Home() {
                 <p className="font-serif text-xl text-[#352c25]">
                   {t.aboutImageLanguage}
                 </p>
-                <p className="mt-1 text-xs uppercase tracking-[0.18em] text-[#9a7654]">
+                <p className="mt-1 text-xs uppercase tracking-[0.18em] text-[#805f41]">
                   {t.international}
                 </p>
               </div>
@@ -757,7 +676,7 @@ export default function Home() {
           </div>
 
           <div className="order-1 lg:order-2 lg:pl-8">
-            <p className="text-sm font-semibold uppercase tracking-[0.28em] text-[#9a7654]">
+            <p className="text-sm font-semibold uppercase tracking-[0.28em] text-[#805f41]">
               {t.aboutLabel}
             </p>
             <h2 className="mt-4 max-w-2xl font-serif text-4xl font-medium leading-tight text-[#302923] sm:text-5xl">
@@ -775,7 +694,7 @@ export default function Home() {
       <section id="psicoterapia" className="px-5 py-16 sm:px-8 lg:px-10">
         <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-[0.95fr_1.05fr]">
           <article className="rounded-[1.75rem] border border-white/75 bg-white/62 p-8 shadow-[0_24px_70px_rgba(90,65,42,0.08)] backdrop-blur-xl sm:p-10">
-            <p className="text-sm font-semibold uppercase tracking-[0.28em] text-[#9a7654]">
+            <p className="text-sm font-semibold uppercase tracking-[0.28em] text-[#805f41]">
               {t.psychotherapyLabel}
             </p>
             <h2 className="mt-4 font-serif text-4xl font-medium leading-tight text-[#302923] sm:text-5xl">
@@ -794,7 +713,7 @@ export default function Home() {
       <section id="para-quem" className="px-5 py-16 sm:px-8 lg:px-10">
         <div className="mx-auto max-w-7xl">
           <div className="mb-8 max-w-3xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.28em] text-[#9a7654]">
+            <p className="text-sm font-semibold uppercase tracking-[0.28em] text-[#805f41]">
               {t.psychotherapyForLabel}
             </p>
             <h2 className="mt-4 font-serif text-4xl font-medium leading-tight text-[#302923] sm:text-5xl">
@@ -818,7 +737,7 @@ export default function Home() {
       <section id="formacao" className="px-5 py-20 sm:px-8 lg:px-10">
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.78fr_1.22fr] lg:items-start">
           <div className="max-w-xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.28em] text-[#9a7654]">
+            <p className="text-sm font-semibold uppercase tracking-[0.28em] text-[#805f41]">
               {t.educationLabel}
             </p>
             <h2 className="mt-4 font-serif text-4xl font-medium leading-tight text-[#302923] sm:text-5xl">
@@ -848,7 +767,7 @@ export default function Home() {
         <div className="mx-auto max-w-7xl rounded-[2rem] border border-white/75 bg-white/58 p-8 shadow-[0_26px_80px_rgba(90,65,42,0.09)] backdrop-blur-xl sm:p-10 lg:p-12">
           <div className="grid gap-10 lg:grid-cols-[0.88fr_1.12fr] lg:items-start">
             <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.28em] text-[#9a7654]">
+              <p className="text-sm font-semibold uppercase tracking-[0.28em] text-[#805f41]">
                 {t.academicLabel}
               </p>
               <h2 className="mt-4 font-serif text-4xl font-medium leading-tight text-[#302923] sm:text-5xl">
@@ -873,7 +792,7 @@ export default function Home() {
       <section id="atuacao" className="px-5 py-20 sm:px-8 lg:px-10">
         <div className="mx-auto max-w-7xl">
           <div className="mb-12 max-w-2xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.28em] text-[#9a7654]">
+            <p className="text-sm font-semibold uppercase tracking-[0.28em] text-[#805f41]">
               {t.areasLabel}
             </p>
             <h2 className="mt-4 font-serif text-4xl font-medium leading-tight text-[#302923] sm:text-5xl">
@@ -907,7 +826,7 @@ export default function Home() {
       <section id="como-posso-ajudar" className="px-5 py-20 sm:px-8 lg:px-10">
         <div className="mx-auto max-w-7xl">
           <div className="mb-10 max-w-3xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.28em] text-[#9a7654]">
+            <p className="text-sm font-semibold uppercase tracking-[0.28em] text-[#805f41]">
               {t.helpLabel}
             </p>
             <h2 className="mt-4 font-serif text-4xl font-medium leading-tight text-[#302923] sm:text-5xl">
@@ -934,7 +853,8 @@ export default function Home() {
                   {card.description}
                 </p>
                 <a
-                  href={card.href}
+                  href={pathFor(card.href, lang)}
+                  aria-label={`${t.helpButton} — ${card.title}`}
                   className="mt-6 inline-flex min-h-11 items-center justify-center rounded-full border border-[#d9cab8] bg-white/56 px-5 text-sm font-semibold text-[#46382e] shadow-[0_10px_26px_rgba(86,62,40,0.04)] backdrop-blur-xl transition-all duration-300 hover:border-[#b99a77] hover:bg-white"
                 >
                   {t.helpButton}
@@ -997,7 +917,7 @@ export default function Home() {
       <section id="pesquisa" className="px-5 py-20 sm:px-8 lg:px-10">
         <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-2">
           <article className="rounded-[1.75rem] border border-white/75 bg-white/60 p-8 shadow-[0_24px_70px_rgba(90,65,42,0.09)] backdrop-blur-xl sm:p-10">
-            <p className="text-sm font-semibold uppercase tracking-[0.28em] text-[#9a7654]">
+            <p className="text-sm font-semibold uppercase tracking-[0.28em] text-[#805f41]">
               {t.researchLabel}
             </p>
             <h2 className="mt-4 font-serif text-4xl font-medium leading-tight text-[#302923]">
@@ -1009,7 +929,7 @@ export default function Home() {
           </article>
 
           <article className="rounded-[1.75rem] border border-white/75 bg-white/60 p-8 shadow-[0_24px_70px_rgba(90,65,42,0.09)] backdrop-blur-xl sm:p-10">
-            <p className="text-sm font-semibold uppercase tracking-[0.28em] text-[#9a7654]">
+            <p className="text-sm font-semibold uppercase tracking-[0.28em] text-[#805f41]">
               {t.consultingLabel}
             </p>
             <h2 className="mt-4 font-serif text-4xl font-medium leading-tight text-[#302923]">
@@ -1022,13 +942,13 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="faq" className="px-5 py-20 sm:px-8 lg:px-10">
+      <section id="faq" aria-labelledby="faq-title" className="px-5 py-20 sm:px-8 lg:px-10">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.72fr_1.28fr]">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.28em] text-[#9a7654]">
+            <p className="text-sm font-semibold uppercase tracking-[0.28em] text-[#805f41]">
               {t.faqLabel}
             </p>
-            <h2 className="mt-4 font-serif text-4xl font-medium leading-tight text-[#302923] sm:text-5xl">
+            <h2 id="faq-title" className="mt-4 font-serif text-4xl font-medium leading-tight text-[#302923] sm:text-5xl">
               {t.faqTitle}
             </h2>
           </div>
@@ -1042,7 +962,7 @@ export default function Home() {
               >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-5 font-serif text-xl text-[#352c25] [&::-webkit-details-marker]:hidden">
                   {faq.question}
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#efe4d5] text-lg text-[#8b6b4b] transition-transform duration-300 group-open:rotate-45">
+                  <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#efe4d5] text-lg text-[#8b6b4b] transition-transform duration-300 group-open:rotate-45">
                     +
                   </span>
                 </summary>
@@ -1057,7 +977,7 @@ export default function Home() {
 
       <section id="contato" className="px-5 py-20 sm:px-8 lg:px-10">
         <div className="mx-auto max-w-5xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.28em] text-[#9a7654]">
+          <p className="text-sm font-semibold uppercase tracking-[0.28em] text-[#805f41]">
             {t.contactLabel}
           </p>
           <h2 className="mt-4 font-serif text-4xl font-medium leading-tight text-[#302923] sm:text-6xl">
@@ -1077,7 +997,7 @@ export default function Home() {
               {t.contactWhatsapp}
             </a>
             <a
-              href={emailUrl}
+              href={contactEmail(lang)}
               className="inline-flex min-h-14 w-full items-center justify-center rounded-full border border-[#d9cab8] bg-white/62 px-8 text-sm font-semibold text-[#46382e] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-[#b99a77] hover:bg-white sm:w-auto"
             >
               {email}
@@ -1096,11 +1016,11 @@ export default function Home() {
             <p className="mt-1 font-semibold text-[#5f4e42]">CRP 01/19626</p>
           </div>
           <div className="space-y-2">
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#9a7654]">
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#805f41]">
               {t.footerContact}
             </p>
             <a
-              href={emailUrl}
+              href={contactEmail(lang)}
               className="block break-words transition-colors hover:text-[#3f332b]"
             >
               {email}
@@ -1125,7 +1045,7 @@ export default function Home() {
             </a>
           </div>
           <div className="space-y-2 md:text-right">
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#9a7654]">
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#805f41]">
               {t.footerCare}
             </p>
             <p>{t.footerCareMode}</p>

@@ -1,45 +1,6 @@
-import type { Metadata } from "next";
-import {
-  ServiceLandingPage,
-  type BilingualServiceLandingPageConfig,
-} from "../service-landing-page";
+import type { BilingualServiceLandingPageConfig } from "../service-landing-page";
 
-const siteUrl = "https://dravictoriagomez.com.br";
-const pageUrl = `${siteUrl}/supervisao-clinica`;
-const ogImage = `${siteUrl}/opengraph-image`;
-
-export const metadata: Metadata = {
-  title: "Supervisão Clínica para Psicólogos | Dra. Victoria A. Gómez",
-  description:
-    "Supervisão clínica para psicólogos, profissionais em formação, terapia de casal, família, casos complexos e intervenção em crise.",
-  alternates: { canonical: pageUrl },
-  keywords: [
-    "supervisão clínica psicologia",
-    "supervisão clínica para psicólogos",
-    "supervisão terapia de casal",
-    "supervisão clínica online",
-    "supervisora clínica psicologia",
-  ],
-  openGraph: {
-    title: "Supervisão Clínica | Dra. Victoria A. Gómez",
-    description:
-      "Supervisão para psicólogos que buscam aprofundar escuta clínica, manejo técnico e responsabilidade ética.",
-    url: pageUrl,
-    siteName: "Dra. Victoria A. Gómez",
-    locale: "pt_BR",
-    type: "website",
-    images: [{ url: ogImage, width: 1200, height: 630 }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Supervisão Clínica | Dra. Victoria A. Gómez",
-    description:
-      "Supervisão clínica online e presencial para psicólogos e profissionais em formação.",
-    images: [ogImage],
-  },
-};
-
-const config: BilingualServiceLandingPageConfig = {
+export const config: BilingualServiceLandingPageConfig = {
   pt: {
     eyebrow: "Formação clínica",
     title: "Supervisão Clínica",
@@ -201,7 +162,3 @@ const config: BilingualServiceLandingPageConfig = {
       "Supervisión para psicólogos y profesionales en formación clínica que desean profundizar manejo, escucha y construcción de caso.",
   },
 };
-
-export default function SupervisaoClinicaPage() {
-  return <ServiceLandingPage config={config} />;
-}

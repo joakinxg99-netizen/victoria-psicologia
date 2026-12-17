@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { origin } from "./site";
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -6,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://dravictoriagomez.com.br/sitemap.xml",
+    sitemap: `${origin}/sitemap.xml`,
   };
 }

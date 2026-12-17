@@ -1,45 +1,6 @@
-import type { Metadata } from "next";
-import {
-  ServiceLandingPage,
-  type BilingualServiceLandingPageConfig,
-} from "../service-landing-page";
+import type { BilingualServiceLandingPageConfig } from "../service-landing-page";
 
-const siteUrl = "https://dravictoriagomez.com.br";
-const pageUrl = `${siteUrl}/intervencao-em-crise`;
-const ogImage = `${siteUrl}/opengraph-image`;
-
-export const metadata: Metadata = {
-  title: "Intervenção em Crise | Dra. Victoria A. Gómez",
-  description:
-    "Psicóloga para intervenção em crise, crise emocional e sofrimento intenso. Atendimento psicológico em crise presencial em Brasília e online.",
-  alternates: { canonical: pageUrl },
-  keywords: [
-    "psicóloga intervenção em crise",
-    "psicóloga para crise emocional",
-    "atendimento psicológico em crise",
-    "intervenção em crise Brasília",
-    "psicoterapia para sofrimento intenso",
-  ],
-  openGraph: {
-    title: "Intervenção em Crise | Dra. Victoria A. Gómez",
-    description:
-      "Apoio psicológico especializado para momentos de sofrimento intenso e alta complexidade emocional.",
-    url: pageUrl,
-    siteName: "Dra. Victoria A. Gómez",
-    locale: "pt_BR",
-    type: "website",
-    images: [{ url: ogImage, width: 1200, height: 630 }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Intervenção em Crise | Dra. Victoria A. Gómez",
-    description:
-      "Atendimento psicológico em crise para sofrimento intenso e situações complexas.",
-    images: [ogImage],
-  },
-};
-
-const config: BilingualServiceLandingPageConfig = {
+export const config: BilingualServiceLandingPageConfig = {
   pt: {
     eyebrow: "Cuidado em momentos difíceis",
     title: "Intervenção em Crise",
@@ -203,7 +164,3 @@ const config: BilingualServiceLandingPageConfig = {
       "Apoyo psicológico para momentos de sufrimiento intenso, cambios importantes y situaciones complejas.",
   },
 };
-
-export default function IntervencaoEmCrisePage() {
-  return <ServiceLandingPage config={config} />;
-}

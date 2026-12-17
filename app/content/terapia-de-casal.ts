@@ -1,52 +1,6 @@
-import type { Metadata } from "next";
-import {
-  ServiceLandingPage,
-  type BilingualServiceLandingPageConfig,
-} from "../service-landing-page";
+import type { BilingualServiceLandingPageConfig } from "../service-landing-page";
 
-const siteUrl = "https://dravictoriagomez.com.br";
-const pageUrl = `${siteUrl}/terapia-de-casal`;
-const ogImage = `${siteUrl}/opengraph-image`;
-
-export const metadata: Metadata = {
-  title: "Terapia de Casal | Dra. Victoria A. Gómez",
-  description:
-    "Terapia de casal em Brasília e online com psicóloga clínica, doutora pela UnB. Atendimento para conflitos conjugais, comunicação, separação e reconstrução da confiança.",
-  alternates: { canonical: pageUrl },
-  keywords: [
-    "terapia de casal",
-    "psicóloga para casais",
-    "conflitos conjugais",
-    "terapia de casal online",
-    "terapia de casal Brasília",
-  ],
-  openGraph: {
-    title: "Terapia de Casal | Dra. Victoria A. Gómez",
-    description:
-      "Um espaço seguro para compreender conflitos, fortalecer o diálogo e reconstruir relações.",
-    url: pageUrl,
-    siteName: "Dra. Victoria A. Gómez",
-    locale: "pt_BR",
-    type: "website",
-    images: [
-      {
-        url: ogImage,
-        width: 1200,
-        height: 630,
-        alt: "Dra. Victoria A. Gómez | Terapia de Casal",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Terapia de Casal | Dra. Victoria A. Gómez",
-    description:
-      "Terapia de casal em Brasília e online para conflitos, comunicação e reconstrução da confiança.",
-    images: [ogImage],
-  },
-};
-
-const config: BilingualServiceLandingPageConfig = {
+export const config: BilingualServiceLandingPageConfig = {
   pt: {
     eyebrow: "Psicóloga para casais",
     title: "Terapia de Casal",
@@ -210,7 +164,3 @@ const config: BilingualServiceLandingPageConfig = {
       "Atención en Brasília y online para parejas que desean comprender conflictos, fortalecer el diálogo y tomar decisiones con más claridad.",
   },
 };
-
-export default function TerapiaDeCasalPage() {
-  return <ServiceLandingPage config={config} />;
-}

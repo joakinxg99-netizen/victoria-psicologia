@@ -1,47 +1,6 @@
-import type { Metadata } from "next";
-import {
-  ServiceLandingPage,
-  type BilingualServiceLandingPageConfig,
-} from "../service-landing-page";
+import type { BilingualServiceLandingPageConfig } from "../service-landing-page";
 
-const siteUrl = "https://dravictoriagomez.com.br";
-const pageUrl = `${siteUrl}/brasileiros-no-exterior`;
-const ogImage = `${siteUrl}/opengraph-image`;
-
-export const metadata: Metadata = {
-  title: "Psicoterapia para Brasileiros no Exterior | Dra. Victoria A. Gómez",
-  description:
-    "Psicóloga brasileira online para brasileiros no exterior e hispano-falantes. Psicoterapia online internacional em português e espanhol.",
-  alternates: {
-    canonical: pageUrl,
-  },
-  keywords: [
-    "psicóloga brasileira online",
-    "psicóloga para brasileiros no exterior",
-    "terapia em português no exterior",
-    "psicóloga online em espanhol",
-    "psicoterapia online internacional",
-  ],
-  openGraph: {
-    title: "Psicoterapia para Brasileiros no Exterior",
-    description:
-      "Atendimento psicológico online em português e espanhol para brasileiros e hispano-falantes fora do país.",
-    url: pageUrl,
-    siteName: "Dra. Victoria A. Gómez",
-    locale: "pt_BR",
-    type: "website",
-    images: [{ url: ogImage, width: 1200, height: 630 }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Psicoterapia para Brasileiros no Exterior",
-    description:
-      "Psicoterapia online internacional em português e espanhol.",
-    images: [ogImage],
-  },
-};
-
-const config: BilingualServiceLandingPageConfig = {
+export const config: BilingualServiceLandingPageConfig = {
   pt: {
     eyebrow: "Atendimento internacional",
     title: "Psicoterapia para Brasileiros no Exterior",
@@ -203,7 +162,3 @@ const config: BilingualServiceLandingPageConfig = {
       "Atención psicológica en portugués y español para brasileños e hispanohablantes que viven fuera del país.",
   },
 };
-
-export default function BrasileirosNoExteriorPage() {
-  return <ServiceLandingPage config={config} />;
-}

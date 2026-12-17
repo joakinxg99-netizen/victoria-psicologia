@@ -2,15 +2,12 @@ import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
-export const alt = "Dra. Victoria A. Gómez | Psicóloga Clínica";
-export const size = {
+const size = {
   width: 1200,
   height: 630,
 };
 
-export const contentType = "image/png";
-
-export default async function Image() {
+export async function socialImage(lang: "pt" | "es") {
   const portrait = await readFile(
     join(process.cwd(), "public", "victoria-og-preview.jpg"),
   );
@@ -80,7 +77,7 @@ export default async function Image() {
               fontFamily: "Arial, sans-serif",
             }}
           >
-            Psicologia Clínica
+            {lang === "pt" ? "Psicologia Clínica" : "Psicología Clínica"}
           </div>
 
           <div
@@ -115,8 +112,9 @@ export default async function Image() {
               display: "flex",
             }}
           >
-            Atendimento psicológico no Brasil e internacionalmente para pessoas,
-            casais e famílias.
+            {lang === "pt"
+              ? "Atendimento psicológico no Brasil e internacionalmente para pessoas, casais e famílias."
+              : "Atención psicológica en Brasil e internacionalmente para personas, parejas y familias."}
           </div>
 
           <div
@@ -168,6 +166,8 @@ export default async function Image() {
             display: "flex",
           }}
         >
+          {/* ImageResponse renders a PNG at build time and needs the embedded portrait. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={portraitSrc}
             alt=""

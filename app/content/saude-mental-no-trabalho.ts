@@ -1,46 +1,6 @@
-import type { Metadata } from "next";
-import {
-  ServiceLandingPage,
-  type BilingualServiceLandingPageConfig,
-} from "../service-landing-page";
+import type { BilingualServiceLandingPageConfig } from "../service-landing-page";
 
-const siteUrl = "https://dravictoriagomez.com.br";
-const pageUrl = `${siteUrl}/saude-mental-no-trabalho`;
-const ogImage = `${siteUrl}/opengraph-image`;
-
-export const metadata: Metadata = {
-  title: "Saúde Mental no Trabalho | Dra. Victoria A. Gómez",
-  description:
-    "Psicoterapia para profissionais, executivos, burnout, estresse no trabalho e sofrimento ocupacional com psicóloga clínica doutora pela UnB.",
-  alternates: { canonical: pageUrl },
-  keywords: [
-    "saúde mental no trabalho",
-    "psicóloga para burnout",
-    "psicóloga para executivos",
-    "psicoterapia para profissionais",
-    "estresse no trabalho",
-    "sofrimento ocupacional",
-  ],
-  openGraph: {
-    title: "Saúde Mental no Trabalho | Dra. Victoria A. Gómez",
-    description:
-      "Psicoterapia para profissionais, executivos e pessoas em sofrimento emocional relacionado ao trabalho.",
-    url: pageUrl,
-    siteName: "Dra. Victoria A. Gómez",
-    locale: "pt_BR",
-    type: "website",
-    images: [{ url: ogImage, width: 1200, height: 630 }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Saúde Mental no Trabalho | Dra. Victoria A. Gómez",
-    description:
-      "Psicoterapia para burnout, estresse no trabalho e sofrimento ocupacional.",
-    images: [ogImage],
-  },
-};
-
-const config: BilingualServiceLandingPageConfig = {
+export const config: BilingualServiceLandingPageConfig = {
   pt: {
     eyebrow: "Psicoterapia para profissionais",
     title: "Saúde Mental no Trabalho",
@@ -206,7 +166,3 @@ const config: BilingualServiceLandingPageConfig = {
       "Psicoterapia para burnout, estrés, ansiedad y sufrimiento emocional relacionado con el trabajo.",
   },
 };
-
-export default function SaudeMentalNoTrabalhoPage() {
-  return <ServiceLandingPage config={config} />;
-}
